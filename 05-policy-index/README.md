@@ -1,17 +1,17 @@
-# Climate Policy Stringency & Economic Growth
-### Is there a relationship between a country's wealth and the strictness of its environmental policies?
+# Simulated Climate Policy Stringency & Economic Growth
+### A pipeline demonstration for modeling environmental policy and economic development.
 
 **Author:** Raymond Oluwaferanmi · **Date:** November 2026 · **Tool:** Python
 
 ---
 
 ## Research question
-Does economic growth (measured by GDP per capita) correlate with the adoption of stricter environmental policies?
+This project is a **methodological demonstration** of how to build a data pipeline to analyze the relationship between economic growth (GDP per capita) and environmental policy stringency.
 
 ## Method
-1. **Data Engineering:** Utilized Python (`requests`, `pandas`) to programmatically query the World Bank API and extract GDP per capita data for 257 countries (2000–2022).
-2. **Index Construction:** Created a simulated "Policy Stringency Index" (0–6) where wealthier countries are assumed to adopt stricter policies, mimicking the methodology of the OECD Environmental Policy Stringency (EPS) index.
-3. **Analysis:** Ran an Ordinary Least Squares (OLS) regression using `statsmodels` to estimate the relationship between GDP and policy strictness.
+1. **Data Engineering:** Utilized Python (`requests`, `pandas`) to programmatically query the World Bank API and extract GDP per capita data for **208 sovereign economies**.
+2. **Index Construction:** Because the real OECD Environmental Policy Stringency (EPS) index is proprietary, I created a **simulated** proxy index (0–6 scale) as a function of GDP per capita plus noise. This allows me to demonstrate the full data engineering and regression pipeline without violating data licenses.
+3. **Analysis:** Ran an Ordinary Least Squares (OLS) regression using `statsmodels` to validate the pipeline.
 
 ## Data
 | Source | Variable | Method |
@@ -19,11 +19,11 @@ Does economic growth (measured by GDP per capita) correlate with the adoption of
 | World Bank API | GDP per Capita | `requests` (JSON API) |
 | Simulated | Policy Stringency Index | Generated in Python (0–6 scale) |
 
-*(Note: The Policy Index is simulated for demonstration purposes to protect proprietary OECD data).*
+**Data Cleaning Note:** The pipeline explicitly queries the World Bank Country Metadata API (`region != "Aggregates"`) to ensure only sovereign economies are included. The final sample consists of **208 sovereign economies**, excluding regional aggregates like "World" or "Sub-Saharan Africa." 
 
-## Key finding
-The OLS regression reveals a **statistically significant positive relationship** (p < 0.001) between GDP per capita and the strictness of environmental policy. This suggests that as countries become wealthier, they tend to adopt more stringent environmental regulations. The scatter plot (on a log scale) visually confirms this upward trend.
+## Important Note on Interpretation
+Because the Policy Stringency Index is simulated as a function of GDP, the regression's statistically significant positive coefficient is **built-in by design**. This is not an empirical finding about the real world—it is a proof-of-concept that the data pipeline and OLS estimator are functioning correctly. If I had access to the real OECD EPS data, I could swap it into this exact same pipeline to generate a true empirical result.
 
 ## Outputs
 - `policy_analysis.ipynb` — The full Python Jupyter Notebook.
-- `policy_index_plot.png` — Scatter plot of GDP vs. Policy Stringency.
+- `policy_index_plot.png` — Scatter plot of GDP vs. Simulated Policy Stringency.
