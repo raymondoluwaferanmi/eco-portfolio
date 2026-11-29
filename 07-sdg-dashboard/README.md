@@ -9,8 +9,8 @@
 This project builds an **interactive data dashboard** to track global progress toward **UN Sustainable Development Goal 7** (Ensure access to affordable, reliable, sustainable and modern energy for all). 
 
 ## Methodology
-1.  **Data Extraction:** Used the World Bank API (`requests`) to download the latest 2021 data for Access to Electricity (% of population) and GDP per Capita for 250 countries.
-2.  **Data Processing:** Merged and cleaned the datasets using `pandas` and `numpy`.
+1.  **Data Extraction:** Used the World Bank API (`requests`) to download the latest 2021 data for Access to Electricity (% of population) and GDP per Capita. The data was explicitly filtered using World Bank metadata (`region != "Aggregates"`) to exclude regional aggregates like "World" or "Sub-Saharan Africa."
+2.  **Data Processing:** Cleaned country names from JSON objects and merged the datasets using `pandas`, resulting in a final sample of **206 sovereign economies**.
 3.  **Visualization:** Built an interactive bubble chart using `plotly.express`. 
     *   **X-axis:** GDP per capita (Log scale).
     *   **Y-axis:** Access to Electricity (%).
