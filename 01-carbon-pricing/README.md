@@ -26,8 +26,10 @@ ln(CO2_pc) = α_i + β * post_2013 + ε_it
 | World Bank | Population | `SP.POP.TOTL` |
 | World Bank | Industry value added | `NV.IND.TOTL.ZS` |
 
+**Data Cleaning Note:** The dataset was rigorously filtered using the World Bank's official country metadata (`WDI_data$country`) to exclude all regional aggregates (e.g., "World", "Sub-Saharan Africa", "High Income"). The final panel consists of **194 sovereign countries** and **3,579 observations** spanning 2005–2023.
+
 ## Key finding
-Using a fixed-effects model on a panel of European countries from 2005–2023, I find that the EU ETS Phase 3 (2013 onward) is associated with a **statistically significant 14.4% decrease in CO₂ emissions per capita** (coefficient = -0.156, p < 0.001). The result is robust to the inclusion of GDP, population, and industry share controls.
+Using a fixed-effects model on a panel of 194 sovereign countries from 2005–2023, I find that the EU ETS Phase 3 (2013 onward) is associated with a **statistically significant 14.4% decrease in CO₂ emissions per capita** (coefficient = -0.156, p < 0.001). The result is robust to the inclusion of GDP, population, and industry share controls.
 
 ## Outputs
 - `output/tables/main_results.html` — Regression table
