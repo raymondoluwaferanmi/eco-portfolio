@@ -26,7 +26,7 @@ Where Y_t contains [CPI, Fed Funds Rate, Oil Price].
 *Note: Due to the 59-observation limit in EViews Student Lite, this analysis uses the most recent 57 months of data (Jan 2022 – Oct 2026). The R script to clean and merge the full historical dataset is included in the `data/` folder.*
 
 ## Key finding
-The VAR estimates and impulse response functions show that a positive shock to oil prices leads to an immediate but temporary increase in CPI (inflation), which peaks around 2 months after the shock before gradually returning toward baseline. This demonstrates the pass-through mechanism of energy shocks into consumer prices.
+The VAR estimates and impulse response functions show a positive point estimate for the effect of an oil shock on CPI, peaking at roughly 2 months. However, **due to the restricted sample size of 59 observations (EViews Student Lite), the 95% confidence bands are wide and cross the zero line at the peak.** Therefore, while the IRF suggests a transmission mechanism, the effect is not statistically significant. This highlights the sensitivity of time-series estimates to sample size. A future extension using full historical data would be necessary to draw robust conclusions.
 
 ## Outputs
 - `var_output.png` — The EViews VAR estimation output (coefficients, t-stats, R-squared).
