@@ -20,9 +20,11 @@ ln(Price_i) = β_0 + β_1 * PM2.5_i + β_2 * SqFt_i + β_3 * Bedrooms_i + β_4 *
 Since real estate transaction data is proprietary, this project uses a **simulated dataset** of 5,000 houses across four cities. The data is generated with a known true effect (house prices decrease by $5,000 per unit of PM2.5) to demonstrate the econometric pipeline.
 
 ## Key finding
-The hedonic regression reveals a **highly statistically significant negative relationship** (p < 0.001) between PM2.5 and house prices. The coefficient of -0.0154 implies that a one-unit increase in PM2.5 concentrations is associated with an approximately **1.5% decrease in house prices**, holding house size, bedrooms, age, and city fixed effects constant.
+The fixed-effects model (Model 2) recovers the true structural effect: a one-unit increase in PM2.5 is associated with a **1.5% decrease** in house prices (coefficient = -0.0148, p < 0.001).
 
-**Demonstration of Omitted Variable Bias:** This simulation explicitly builds in an unobserved confounder. "City A" has higher pollution levels but also higher unobserved amenities (e.g., better public transit), which drives up house prices. Model 1 (without city fixed effects) has a lower explanatory power (R² = 0.846) because the unobserved amenity is left in the error term. Model 2 (with city fixed effects) absorbs the unobserved amenity, pushing the R² up to 0.904, and confirms that the -1.5% pollution effect is robust. This demonstrates the power of fixed effects to control for omitted variables.
+**Demonstration of Omitted Variable Bias:** The simulation includes an unobserved amenity in "City A" that is positively correlated with high pollution (e.g., better schools and ocean views). 
+*   **Model 1 (No City FE):** The coefficient is **biased and flips sign to +0.0096** (p < 0.001). The unobserved amenity completely masks the negative pollution penalty, leading to the false conclusion that pollution *increases* house prices.
+*   **Model 2 (With City FE):** The city fixed effects absorb the unobserved amenity and **precisely recover the true -0.0148 effect**, demonstrating that fixed effects are essential for unbiased estimation. Without them, the analysis would be fundamentally flawed.
 
 ## Outputs
 - `output/hedonic_results.html` — Regression table comparing Model 1 and Model 2.
